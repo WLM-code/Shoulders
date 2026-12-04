@@ -475,7 +475,10 @@ function quoteCard(){
 function chatsTab(){
   var h = quoteCard();
   if (!sb){
-    return h + '<div class="card pad"><b class="cap">Nog niet gekoppeld</b><p>De app is nog niet verbonden met de database, dus chatten kan nog niet. Het tabblad Vrouwen werkt al. Volg het stappenplan om te koppelen.</p></div>';
+    var why = (!url || !key)
+      ? 'Het bestand config.js is leeg of ontbreekt op GitHub. Zet daar je Project URL en anon key in (zie stappenplan).'
+      : 'De verbinding met Supabase kon niet laden. Ververs de pagina, of probeer het straks nog eens.';
+    return h + '<div class="card pad"><b class="cap">Nog niet gekoppeld</b><p>De app is nog niet verbonden met de database, dus chatten kan nog niet. Het tabblad Vrouwen werkt al.</p><p class="hint">'+why+'</p></div>';
   }
   h += '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" data-act="new">Nieuwe chat</button><button class="btn" data-act="council">Vraag de raad</button><button class="btn" data-act="joinform">Doe mee met code</button></div>';
   h += pushCard(true);
