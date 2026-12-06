@@ -884,10 +884,10 @@ function quizTab(){
     h += '<p class="hint">Morgen staan er drie nieuwe vragen klaar.</p>';
   }
   h += '</div>';
-  h += '<div class="card pad"><b class="cap">Scorebord deze maand</b>';
-  if (!S.board || !S.board.length) h += '<p class="hint">Nog niemand heeft punten deze maand.</p>';
+  h += '<div class="card pad"><b class="cap">Scorebord deze week</b><p class="hint" style="margin-top:-4px">Elke maandag begint een nieuwe week. Wie zondagavond bovenaan staat, wint.</p>';
+  if (!S.board || !S.board.length) h += '<p class="hint">Nog niemand heeft punten deze week.</p>';
   else h += '<ol class="sb">'+S.board.map(function(x){ return '<li'+(x.is_me?' class="me"':'')+'><span>'+esc(x.name)+'</span><b>'+x.points+'</b></li>'; }).join('')+'</ol>';
-  if (S.winner) h += '<p class="win">Winnaar van vorige maand: <b>'+esc(S.winner.name)+'</b> met '+S.winner.points+' punten.</p>';
+  if (S.winner) h += '<p class="win">Winnaar van vorige week: <b>'+esc(S.winner.name)+'</b> met '+S.winner.points+' punten.</p>';
   h += '</div>';
   return h;
 }
