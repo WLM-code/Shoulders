@@ -87,7 +87,13 @@ h2{font-family:var(--caps);text-transform:uppercase;letter-spacing:.08em;font-si
 .sb li:before{content:counter(p);font-family:var(--caps);font-weight:700;width:22px;opacity:.6}
 .sb li span{flex:1}
 .sb li.me{font-weight:700}
-.win{margin-top:10px;padding:9px 11px;background:var(--sun);border:var(--line);border-radius:12px;font-size:14px}
+.win{margin-top:10px;padding:9px 11px;background:var(--sun);border:var(--line);border-radius:12px;font-size:14px;display:flex;align-items:center;gap:10px}
+.wico{width:26px;height:32px;flex:none}
+.wins{list-style:none;margin:8px 0 0;padding:0}
+.wins li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(20,20,20,.12)}
+.wins li:first-child{border-top:0}
+.wins .wk{width:92px;font-size:13px;opacity:.7}
+.wins .wn{flex:1}
 /* navigatie */
 .nav{position:fixed;left:0;right:0;bottom:0;padding:8px 16px max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 .nav>div{pointer-events:auto;display:flex;width:100%;max-width:608px;background:var(--cream);border:var(--line);border-radius:999px;overflow:hidden}
@@ -831,6 +837,7 @@ async function loadQuiz(){
   try{
     var b = await sb.rpc('quiz_board'); if (!b.error) S.board = b.data || [];
     var w = await sb.rpc('quiz_winner'); if (!w.error) S.winner = (w.data && w.data[0]) || null;
+    try{ var ws = await sb.rpc('quiz_winners', {weeks: 26}); if (!ws.error) S.winners = ws.data || []; }catch(e){}
   }catch(e){}
   if (S.tab === 'quiz') render();
 }
@@ -849,6 +856,21 @@ async function answer(i, keuze){
     q.days = q.days || []; if (q.days.indexOf(q.day) < 0) q.days.unshift(q.day);
     try{ var b = await sb.rpc('quiz_board'); if (!b.error){ S.board = b.data || []; render(); } }catch(e){}
   }
+}
+/* Winnaarsicoon: venusteken met een ster, in stralen */
+var WIN_ICON = '<svg class="wico" viewBox="0 0 32 40" aria-hidden="true">'
+  + '<g stroke="#141414" stroke-width="1.6" stroke-linecap="round">'
+  + '<path d="M16 1v3M16 25v-2M4 13h3M25 13h3M7.5 4.5l2 2M24.5 4.5l-2 2M7.5 21.5l2-2M24.5 21.5l-2-2" />'
+  + '<circle cx="16" cy="13" r="7.5" fill="#F2B632"/>'
+  + '<path d="M16 20.5V37M10.5 31h11" fill="none" stroke-width="2.2"/></g>'
+  + '<path d="M16 8.6l1.35 2.75 3.05.45-2.2 2.15.52 3.03L16 15.55l-2.72 1.43.52-3.03-2.2-2.15 3.05-.45z" fill="#C8432B" stroke="#141414" stroke-width=".8" stroke-linejoin="round"/>'
+  + '</svg>';
+function weekLabel(d){
+  try{
+    var a = new Date(d + 'T12:00:00'), b = new Date(a.getTime() + 6*864e5);
+    var m = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+    return a.getDate() + (a.getMonth() === b.getMonth() ? '' : ' ' + m[a.getMonth()]) + '–' + b.getDate() + ' ' + m[b.getMonth()];
+  }catch(e){ return d; }
 }
 function quizTab(){
   if (!sb || !S.user) return '<div class="card pad"><p>Log in om mee te doen met de quiz.</p></div>';
@@ -887,8 +909,13 @@ function quizTab(){
   h += '<div class="card pad"><b class="cap">Scorebord deze week</b><p class="hint" style="margin-top:-4px">Elke maandag begint een nieuwe week. Wie zondagavond bovenaan staat, wint.</p>';
   if (!S.board || !S.board.length) h += '<p class="hint">Nog niemand heeft punten deze week.</p>';
   else h += '<ol class="sb">'+S.board.map(function(x){ return '<li'+(x.is_me?' class="me"':'')+'><span>'+esc(x.name)+'</span><b>'+x.points+'</b></li>'; }).join('')+'</ol>';
-  if (S.winner) h += '<p class="win">Winnaar van vorige week: <b>'+esc(S.winner.name)+'</b> met '+S.winner.points+' punten.</p>';
+  if (S.winner) h += '<p class="win">'+WIN_ICON+'<span>Winnaar van vorige week: <b>'+esc(S.winner.name)+'</b> met '+S.winner.points+' punten.</span></p>';
   h += '</div>';
+  if (S.winners && S.winners.length){
+    h += '<div class="card pad"><b class="cap">Winnaars</b><ul class="wins">' + S.winners.map(function(x){
+      return '<li>'+WIN_ICON+'<span class="wk">'+esc(weekLabel(x.week_start))+'</span><span class="wn">'+esc(x.name)+'</span><b>'+x.points+'</b></li>';
+    }).join('') + '</ul></div>';
+  }
   return h;
 }
 
