@@ -28,7 +28,7 @@ self.addEventListener('push', function(e){
       badge: 'icon-192.png',
       tag: d.tag || undefined,
       renotify: !!d.tag,
-      data: {room: d.room || null}
+      data: {room: d.room || null, tab: d.tab || null}
     });
     await updateBadge();
   })());
@@ -37,13 +37,14 @@ self.addEventListener('push', function(e){
 self.addEventListener('notificationclick', function(e){
   e.notification.close();
   var room = e.notification.data && e.notification.data.room;
-  var target = new URL(room ? './?room=' + room : './', self.registration.scope).href;
+  var tab = e.notification.data && e.notification.data.tab;
+  var target = new URL(room ? './?room=' + room : (tab ? './?tab=' + tab : './'), self.registration.scope).href;
   e.waitUntil((async function(){
     var wins = await self.clients.matchAll({type:'window', includeUncontrolled:true});
     for (var i = 0; i < wins.length; i++){
       var w = wins[i];
       if (w.url.indexOf(self.registration.scope) === 0){
-        w.postMessage({type:'open', room: room});
+        w.postMessage({type:'open', room: room, tab: tab});
         try{ await w.focus(); }catch(err){}
         await updateBadge();
         return;
