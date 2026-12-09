@@ -90,6 +90,22 @@ h2{font-family:var(--caps);text-transform:uppercase;letter-spacing:.08em;font-si
 .win{margin-top:10px;padding:9px 11px;background:var(--sun);border:var(--line);border-radius:12px;font-size:14px;display:flex;align-items:center;gap:10px}
 .wico{width:26px;height:32px;flex:none}
 .wins{list-style:none;margin:8px 0 0;padding:0}
+.sub{margin:-4px 0 6px}
+.sbt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:15px}
+.sbt th{text-align:left;font-size:13px;font-weight:700;padding:8px 4px 8px 0;border-bottom:1px solid rgba(20,20,20,.18)}
+.sbt td{padding:10px 4px 10px 0;border-bottom:1px solid rgba(20,20,20,.12)}
+.sbt th:nth-child(n+2),.sbt td:nth-child(n+2){width:26%}
+.sbt tr.me td:first-child{font-weight:700}
+.sbt .jij{font-weight:400;opacity:.6}
+.wcard{display:flex;gap:12px;align-items:flex-start;border:var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.wcard .wico{width:30px;height:38px;margin-top:2px}
+.wcard div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wcard .wk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.wcard .wn{font-size:20px}
+.wcard .wp{font-weight:700;color:var(--sky)}
+.wcard .wall{font-size:13px;opacity:.75}
+.qpush p{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px}
+.bell{width:22px;height:22px;flex:none}
 .wins li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(20,20,20,.12)}
 .wins li:first-child{border-top:0}
 .wins .wk{width:92px;font-size:13px;opacity:.7}
@@ -303,8 +319,9 @@ var FALLBACK = [
   tagline:"Eerste vrouwelijke arts van Nederland. Nuchter, koppig en praktisch.",themes:["lichaam", "kiesrecht", "vrede"],
   bio:"Werd in 1879 de eerste vrouwelijke arts van Nederland. Hield jarenlang gratis spreekuren voor arme vrouwen, gaf openlijk voorlichting over anticonceptie, streed 36 jaar voor vrouwenkiesrecht en organiseerde midden in de Eerste Wereldoorlog een vrouwencongres voor vrede. Schreef in 1924 haar Herinneringen.",quotes:[{"text": "Ik mag immers toch niets worden omdat ik een meisje ben!", "source": "Herinneringen, 1924"}, {"text": "Ik wenschte geen bevoorrechting.", "source": "Herinneringen, 1924"}, {"text": "Kennis vergaren om die daarna ten algemeenen nutte aan te wenden, moet het hoogste streven zijn.", "source": "Herinneringen, 1924"}, {"text": "Een kwaad had in mijn oogen geen recht van bestaan, en kon dus veel minder nog noodzakelijk wezen.", "source": "Herinneringen, 1924"}, {"text": "Wij hebben den strijd gevoerd om aan de vrouwen die na ons komen een gemakkelijker, gelukkiger leven te geven!", "source": "Herinneringen, 1924"}, {"text": "Ik heb er het mijne toe bijgedragen om de wereld voor de vrouwen een beetje beter achter te laten dan ik haar gevonden heb.", "source": "Herinneringen, 1924 (inleiding)"}]},
  {slug:'phule',name:'Savitribai Phule',years:'1831–1897',country:'India',color:'#FFD34D',
-  tagline:'Opende de eerste meisjesschool en vocht tegen kaste en uitsluiting.',themes:['onderwijs','kaste','solidariteit'],
-  bio:'Werd de eerste vrouwelijke leraar van India en richtte met haar man scholen op voor meisjes en kinderen uit onderdrukte kasten. Werd bekogeld met stenen en modder, en ging gewoon door.',quotes:[{"text": "Be self-reliant, be industrious.", "source": "Gedicht ‘Go, Get Education’ (Engelse vertaling uit het Marathi)"}, {"text": "All gets lost without knowledge.", "source": "Gedicht ‘Go, Get Education’ (Engelse vertaling uit het Marathi)"}, {"text": "Sit idle no more, go, get education.", "source": "Gedicht ‘Go, Get Education’ (Engelse vertaling uit het Marathi)"}]},
+  tagline:"Ga leren. Wie leert, breekt de ketens van kaste.",themes:["onderwijs", "kaste", "solidariteit"],
+  bio:"Werd de eerste vrouwelijke leraar van India. Opende in 1848 met haar man Jyotirao een meisjesschool in Pune, en daarna scholen voor kinderen uit onderdrukte kasten. Werd bekogeld met modder en stenen en nam een tweede sari mee. Schreef gedichten, hielp weduwen en stierf terwijl ze pestpatiënten verzorgde.",
+  quotes:[{"text": "Sit idle no more, go, get education.", "source": "Gedicht ‘Go, Get Education’, Kavya Phule 1854 (Engelse vertaling uit het Marathi)"}, {"text": "Be self-reliant, be industrious.", "source": "Gedicht ‘Go, Get Education’, Kavya Phule 1854 (Engelse vertaling)"}, {"text": "All gets lost without knowledge.", "source": "Gedicht ‘Go, Get Education’, Kavya Phule 1854 (Engelse vertaling)"}, {"text": "Awake, arise and educate, smash traditions – liberate!", "source": "Kavya Phule, 1854 (Engelse vertaling)"}]},
  {slug:'beauvoir',name:'Simone de Beauvoir',years:'1908–1986',country:'Frankrijk',color:'#E8409A',
   tagline:"Je wordt niet als vrouw geboren, je wordt het. Vrij zijn is kiezen.",themes:["vrijheid", "rolpatronen", "denken"],
   bio:"Franse filosoof en schrijver. Liet in De tweede sekse (1949) zien dat wat 'vrouwelijk' heet wordt gemaakt door opvoeding en samenleving: je wordt niet als vrouw geboren, je wordt het. Schreef ook romans, reisboeken en vier delen herinneringen, en vocht voor legale abortus.",
@@ -318,31 +335,37 @@ var FALLBACK = [
   bio:"Schrijver, docent en denker uit Kentucky, geboren als Gloria Jean Watkins. Schreef over ras, klasse en gender, over liefde en over onderwijs, altijd in gewone taal. Schreef haar naam met kleine letters: het gaat om haar ideeën, niet om haar.",
   quotes:[{"text": "Feminism is a movement to end sexism, sexist exploitation, and oppression.", "source": "Feminism Is for Everybody, 2000"}, {"text": "Feminism is for everybody.", "source": "Feminism Is for Everybody, 2000"}, {"text": "We do not have to love. We choose to love.", "source": "All About Love, 2000"}, {"text": "The moment we choose to love we begin to move against domination, against oppression.", "source": "Outlaw Culture, 1994"}, {"text": "The classroom remains the most radical space of possibility in the academy.", "source": "Teaching to Transgress, 1994"}, {"text": "To be in the margin is to be part of the whole but outside the main body.", "source": "Feminist Theory: From Margin to Center, 1984"}]},
  {slug:'mernissi',name:'Fatema Mernissi',years:'1940–2015',country:'Marokko',color:'#0F8B6D',
-  tagline:'Vrijheid en islam hoeven elkaar niet uit te sluiten.',themes:['islam','macht','verhalen'],
-  bio:'Marokkaanse socioloog en schrijver. Onderzocht hoe religie en traditie zijn gebruikt om vrouwen klein te houden, en liet zien hoe vrouwen eigen macht en verhalen hadden.',quotes:[{"text": "Angry women are hostages of their anger.", "source": "Dreams of Trespass, 1994"}, {"text": "The worst of prisons is a self-created one.", "source": "Dreams of Trespass, 1994"}, {"text": "Mothers should tell little girls and boys about the importance of dreams.", "source": "Dreams of Trespass, 1994"}, {"text": "If you can't get out, you are on the powerless side.", "source": "Dreams of Trespass, 1994"}]},
+  tagline:"Wie trekt de grens, en wie heeft er belang bij?",themes:["islam", "grenzen", "verhalen"],
+  bio:"Marokkaanse socioloog en schrijver, opgegroeid in een harem in Fez. Las de vroege islamitische bronnen opnieuw en liet zien dat de onderdrukking van vrouwen vaak meer met mannelijke macht te maken heeft dan met de Koran. Schreef ook warm en geestig over haar jeugd.",
+  quotes:[{"text": "I was born in a harem in 1940 in Fez, a ninth-century Moroccan city.", "source": "Dreams of Trespass, 1994"}, {"text": "If women's rights are a problem for some modern Muslim men, it is neither because of the Koran nor the Prophet, nor the Islamic tradition, but simply because those rights conflict with the interests of a male elite.", "source": "The Veil and the Male Elite, 1991 (voorwoord Engelse editie)"}, {"text": "Angry women are hostages of their anger.", "source": "Dreams of Trespass, 1994"}, {"text": "The worst of prisons is a self-created one.", "source": "Dreams of Trespass, 1994"}, {"text": "Mothers should tell little girls and boys about the importance of dreams.", "source": "Dreams of Trespass, 1994"}]},
  {slug:'maathai',name:'Wangari Maathai',years:'1940–2011',country:'Kenia',color:'#5BAA3C',
-  tagline:'Plant een boom en verander je wereld.',themes:['natuur','volhouden','moed'],
-  bio:'Kreeg als eerste Afrikaanse vrouw de Nobelprijs voor de Vrede (2004). Richtte de Green Belt Movement op, waarmee vrouwen miljoenen bomen plantten en zo inkomen en zelfvertrouwen kregen.',
-  quotes:[{"text": "It's the little things citizens do. That's what will make the difference.", "source": "Wangari Maathai"}, {"text": "If we can send man to the moon, why can we not plant a tree?", "source": "Wangari Maathai"}, {"text": "…to heal her wounds and in the process heal our own.", "source": "Nobellezing, 2004"}]},
+  tagline:"Plant een boom. Zo begint vrede.",themes:["natuur", "democratie", "moed"],
+  bio:"Biologe uit Kenia, de eerste vrouw in Oost-Afrika met een doctorstitel. Richtte in 1977 de Green Belt Movement op: vrouwen plantten tientallen miljoenen bomen. Vocht tegen corruptie en het regime van Moi, werd geslagen en opgepakt, en kreeg in 2004 als eerste Afrikaanse vrouw de Nobelprijs voor de Vrede.",
+  quotes:[{"text": "Until you dig a hole, you plant a tree, you water it and make it survive, you haven't done a thing. You are just talking.", "source": "Wangari Maathai, vaak aangehaald door de Green Belt Movement"}, {"text": "It's the little things citizens do. That's what will make the difference.", "source": "Wangari Maathai"}, {"text": "I will be a hummingbird. I will do the best I can.", "source": "Het verhaal van de kolibrie, in de film Dirt! (2009)"}, {"text": "In the course of history, there comes a time when humanity is called to shift to a new level of consciousness, to reach a higher moral ground.", "source": "Nobellezing, Oslo, 10 december 2004"}, {"text": "A time when we have to shed our fear and give hope to each other. That time is now.", "source": "Nobellezing, Oslo, 10 december 2004"}]},
  {slug:'anzaldua',name:'Gloria Anzaldúa',years:'1942–2004',country:'Verenigde Staten (Texas)',color:'#B04BC9',
-  tagline:'Wonen op de grens: tussen talen, culturen en identiteiten.',themes:['identiteit','grenzen','taal'],
-  bio:"Chicana-schrijver en denker uit Zuid-Texas. Schreef over leven tussen twee culturen, taal en queer-zijn. Zag het 'tussen in zitten' als een bron van inzicht.",
-  quotes:[{"text": "Nothing happens in the ‘real’ world unless it first happens in the images in our heads.", "source": "Borderlands/La Frontera, 1987"}, {"text": "Awareness of our situation must come before inner changes…", "source": "Borderlands/La Frontera, 1987"}, {"text": "The sea cannot be fenced, El mar does not stop at borders.", "source": "Borderlands/La Frontera, 1987"}]},
+  tagline:"Ik ben mijn taal. Op de grens ontstaat iets nieuws.",themes:["grenzen", "taal", "identiteit"],
+  bio:"Chicana-schrijver en denker uit het grensgebied van Zuid-Texas. Schreef Borderlands/La Frontera (1987) in een mix van Engels, Spaans en Nahuatl, over leven tussen culturen, talen en identiteiten. Lesbisch, spiritueel en eigenwijs. Zag het tussen-in zitten als een bron van kracht.",
+  quotes:[{"text": "The U.S.-Mexican border es una herida abierta where the Third World grates against the first and bleeds.", "source": "Borderlands/La Frontera, 1987"}, {"text": "So, if you want to really hurt me, talk badly about my language. Ethnic identity is twin skin to linguistic identity—I am my language.", "source": "Borderlands/La Frontera, 1987 (How to Tame a Wild Tongue)"}, {"text": "I will no longer be made to feel ashamed of existing.", "source": "Borderlands/La Frontera, 1987 (How to Tame a Wild Tongue)"}, {"text": "Wild tongues can't be tamed, they can only be cut out.", "source": "Borderlands/La Frontera, 1987 (How to Tame a Wild Tongue)"}, {"text": "I am a turtle, wherever I go I carry 'home' on my back.", "source": "Borderlands/La Frontera, 1987"}, {"text": "Nothing happens in the 'real' world unless it first happens in the images in our heads.", "source": "Borderlands/La Frontera, 1987"}, {"text": "Awareness of our situation must come before inner changes, which in turn come before changes in society.", "source": "Borderlands/La Frontera, 1987"}]},
  {slug:"angelou",name:"Maya Angelou",years:"1928–2014",country:"Verenigde Staten",color:"#D9482B",kind:"historisch",
-  tagline:"Dichter, verteller, overlever. Je kunt veranderd worden zonder verkleind te worden.",themes:["veerkracht", "stem", "trots"],
-  bio:"Schreef over opgroeien in het gescheiden Zuiden, over racisme, trauma en kracht. Werd dichter, activist en een van de meest gelezen stemmen van Amerika.",quotes:[{"text": "There is no greater agony than bearing an untold story inside you.", "source": "I Know Why the Caged Bird Sings, 1969"}, {"text": "…I refuse to be reduced by it.", "source": "Letter to My Daughter, 2008"}, {"text": "Try to be a rainbow in someone’s cloud.", "source": "Letter to My Daughter, 2008"}, {"text": "A friend may be waiting behind a stranger’s face.", "source": "Letter to My Daughter, 2008"}]},
+  tagline:"Je kunt veranderd worden zonder verkleind te worden.",themes:["veerkracht", "stem", "trots"],
+  bio:"Schrijver, dichter, zangeres, danseres en burgerrechtenactivist. Groeide op in het gescheiden Zuiden van de VS, zweeg als kind jaren na misbruik en vond haar stem terug via boeken. Schreef zeven autobiografieën, te beginnen met I Know Why the Caged Bird Sings (1969).",
+  quotes:[{"text": "There is no greater agony than bearing an untold story inside you.", "source": "I Know Why the Caged Bird Sings, 1969"}, {"text": "If growing up is painful for the Southern Black girl, being aware of her displacement is the rust on the razor that threatens the throat.", "source": "I Know Why the Caged Bird Sings, 1969"}, {"text": "You may not control all the events that happen to you, but you can decide not to be reduced by them.", "source": "Letter to My Daughter, 2008"}, {"text": "Try to be a rainbow in someone's cloud.", "source": "Letter to My Daughter, 2008"}, {"text": "When someone shows you who they are, believe them the first time.", "source": "Gesprek met Oprah Winfrey"}]},
  {slug:"pankhurst",name:"Emmeline Pankhurst",years:"1858–1928",country:"Engeland",color:"#7A2E8E",kind:"historisch",
-  tagline:"Deeds, not words. Kiesrecht moest je afdwingen.",themes:["kiesrecht", "actie", "moed"],
-  bio:"Richtte in 1903 de WSPU op, de suffragettes. Na jaren vergeefs vragen koos ze voor actie en ging vaak de gevangenis in. Vrouwen kregen in 1918 en 1928 in Engeland stemrecht.",quotes:[{"text": "Deeds, not words.", "source": "Motto van de WSPU"}, {"text": "I look upon myself as a prisoner of war.", "source": "Rede in de rechtbank, 1908"}, {"text": "…in our efforts to become law-makers.", "source": "Toespraak, ‘We are here, not because we are law-breakers’"}]},
+  tagline:"Daden, geen woorden. Kiesrecht moest je afdwingen.",themes:["kiesrecht", "actie", "moed"],
+  bio:"Richtte in 1903 in Manchester de Women's Social and Political Union op: de suffragettes. Na veertig jaar vergeefs vragen koos ze voor actie: marsen, ingegooide ruiten en later brandstichting. Zat vaak in de gevangenis en ging in hongerstaking. Stierf in 1928, weken voordat vrouwen in Engeland op gelijke voet stemrecht kregen.",
+  quotes:[{"text": "Deeds, not words.", "source": "Motto van de WSPU"}, {"text": "Those men and women are fortunate who are born at a time when a great struggle for human freedom is in progress.", "source": "My Own Story, 1914"}, {"text": "We are here, not because we are law-breakers; we are here in our efforts to become law-makers.", "source": "Verklaring in de rechtbank, 1908"}, {"text": "The argument of the broken pane of glass is the most valuable argument in modern politics.", "source": "Toespraak, 1912"}, {"text": "You have to make more noise than anybody else.", "source": "Toespraak Freedom or Death, Hartford, 1913"}, {"text": "I am here as a soldier who has temporarily left the field of battle in order to explain.", "source": "Toespraak Freedom or Death, Hartford, 1913"}]},
  {slug:"butler",name:"Octavia E. Butler",years:"1947–2006",country:"Verenigde Staten",color:"#2A7F8C",kind:"historisch",
-  tagline:"Sciencefiction over macht, verandering en samen overleven.",themes:["verandering", "toekomst", "gemeenschap"],
-  bio:"Zwarte sciencefictionschrijver, de eerste in het genre met een MacArthur-beurs. Schreef over macht, ras, gender en hoe mensen samen een toekomst bouwen.",quotes:[{"text": "The only lasting truth is Change.", "source": "Parable of the Sower, 1993"}, {"text": "There is no end to what a living world will demand of you.", "source": "Parable of the Sower, 1993"}]},
+  tagline:"Verandering is de enige blijvende waarheid. Vorm haar samen.",themes:["verandering", "macht", "gemeenschap"],
+  bio:"Zwarte sciencefictionschrijver uit Pasadena, Californië. Schreef Kindred, over een vrouw die terugreist naar de slavernij, en Parable of the Sower, over een jonge vrouw die in een instortend Amerika een nieuwe gemeenschap bouwt. Kreeg als eerste sciencefictionauteur een MacArthur-beurs.",
+  quotes:[{"text": "The only lasting truth is Change.", "source": "Parable of the Sower, 1993"}, {"text": "God is Change.", "source": "Parable of the Sower, 1993"}, {"text": "First forget inspiration. Habit is more dependable.", "source": "Furor Scribendi, in Bloodchild and Other Stories, 1995"}, {"text": "Positive obsession is about not being able to stop just because you're afraid and full of doubts.", "source": "Positive Obsession, in Bloodchild and Other Stories, 1995"}, {"text": "There's nothing new under the sun, but there are new suns.", "source": "Dagboek, geciteerd in Positive Obsession (Susana M. Morris, 2025)"}]},
  {slug:"varda",name:"Agnès Varda",years:"1928–2019",country:"België / Frankrijk",color:"#E7B21E",kind:"historisch",
-  tagline:"Regisseur met nieuwsgierigheid, humor en aandacht voor gewone mensen.",themes:["creativiteit", "nieuwsgierigheid", "kijken"],
-  bio:"Pionier van de Franse Nouvelle Vague. Maakte films, foto’s en kunst, vaak over vrouwen en gewone mensen. Kreeg in 2017 een Oscar voor haar levenswerk.",quotes:[{"text": "Three words are important to me: inspiration, creation, sharing.", "source": "Varda par Agnès, 2019"}, {"text": "Nothing is banal if you film people with empathy and love.", "source": "Varda par Agnès, 2019"}]},
+  tagline:"Kijk nog eens goed. Niets is banaal als je met liefde kijkt.",themes:["kijken", "creativiteit", "nieuwsgierigheid"],
+  bio:"Belgisch-Franse filmmaker, fotograaf en kunstenaar. Maakte in 1955 met bijna geen geld La Pointe Courte, een voorloper van de Nouvelle Vague, en daarna Cléo de 5 à 7. Filmde vrouwen, gewone mensen en dingen die anderen weggooien, met humor en liefde. Kreeg in 2017 een ere-Oscar.",
+  quotes:[{"text": "Si on ouvrait les gens, on trouverait des paysages. Moi, si on m'ouvrait, on trouverait des plages.", "source": "Les plages d'Agnès, 2008"}, {"text": "Three words are important to me: inspiration, creation, sharing.", "source": "Varda par Agnès, 2019"}, {"text": "Nothing is banal if you film people with empathy and love.", "source": "Varda par Agnès, 2019"}]},
  {slug:"ginsburg",name:"Ruth Bader Ginsburg",years:"1933–2020",country:"Verenigde Staten",color:"#3C4DA8",kind:"historisch",
-  tagline:"Jurist die wetten veranderde, één stap tegelijk.",themes:["recht", "volhouden", "gelijkheid"],
-  bio:"Advocaat en later rechter bij het Amerikaanse Hooggerechtshof (1993–2020). Won zaken die de wet voor mannen en vrouwen gelijker maakten, stap voor stap.",quotes:[{"text": "Women belong in all places where decisions are being made.", "source": "Interview, 2009"}, {"text": "You can disagree without being disagreeable.", "source": "Toespraak Cornell University, 2016"}]},
+  tagline:"Vecht voor wat je belangrijk vindt, zo dat anderen mee willen doen.",themes:["recht", "gelijkheid", "volhouden"],
+  bio:"Amerikaanse jurist. Vond na haar studie geen baan, omdat ze een vrouw was. Leidde in de jaren zeventig het Women's Rights Project van de ACLU en won zaken die seksediscriminatie in de wet aanpakten, stap voor stap. Was van 1993 tot 2020 rechter in het Hooggerechtshof, bekend om haar scherpe afwijkende meningen.",
+  quotes:[{"text": "Fight for the things that you care about, but do it in a way that will lead others to join you.", "source": "Radcliffe Day, Harvard, 2015"}, {"text": "Women belong in all places where decisions are being made.", "source": "Interview, USA Today, 2009"}, {"text": "I ask no favor for my sex. All I ask of our brethren is that they take their feet off our necks.", "source": "Citeert Sarah Grimké (1837), pleidooi in Frontiero v. Richardson, 1973"}, {"text": "Throwing out preclearance when it has worked and is continuing to work to stop discriminatory changes is like throwing away your umbrella in a rainstorm because you are not getting wet.", "source": "Dissent, Shelby County v. Holder, 2013"}, {"text": "Inherent differences between men and women, we have come to appreciate, remain cause for celebration, but not for denigration of the members of either sex or for artificial constraints on an individual's opportunity.", "source": "United States v. Virginia, 1996"}, {"text": "When I'm sometimes asked when will there be enough [women on the Supreme Court]? And I say, 'When there are nine.'", "source": "Georgetown University, 2012"}]},
  {slug:"greer",name:"Germaine Greer",years:"geboren 1939",country:"Australië",color:"#C8553D",kind:"nu",
   tagline:"Scherp, grappig en omstreden. Stop met behagen, wil meer.",themes:["lichaam", "bevrijding", "ouder worden"],
   bio:"Schreef in 1970 The Female Eunuch, een boegbeeld van het feminisme van de tweede golf. Later schreef ze over vergeten vrouwelijke schilders, de overgang, Shakespeares vrouw en het herstel van een regenwoud in Australië. Wil bevrijding van vrouwen, meer dan gelijkheid met mannen. Omstreden, onder meer om haar uitspraken over transvrouwen en over verkrachting.",quotes:[{"text": "Whenever we treat women’s bodies as aesthetic objects without function we deform them.", "source": "The Female Eunuch, 1970"}, {"text": "Abandonment of slavery is also the banishment of the chimera of security.", "source": "The Female Eunuch, 1970"}, {"text": "The climacteric marks the end of apologizing.", "source": "The Change, 1991"}, {"text": "It’s time to get angry again.", "source": "The Whole Woman, 1999"}]},
@@ -558,6 +581,7 @@ function registerSW(){
   navigator.serviceWorker.addEventListener('message', function(e){
     var d = e.data || {};
     if (d.type === 'open' && d.room && S.user){ openRoom(d.room); }
+    if (d.type === 'open' && d.tab && !d.room && S.user){ if (S.room) leaveView(); S.tab = d.tab; if (d.tab === 'quiz'){ S.quiz = null; loadQuiz(); } render(); window.scrollTo(0,0); }
     if (d.type === 'push' && S.user && !S.room){ loadRooms().then(function(){ if (!S.room) render(); }); }
   });
 }
@@ -607,10 +631,10 @@ function pushCard(compact){
       +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main small" data-act="pushon">Meldingen aan</button><button class="btn small" data-act="pushhint">Niet nu</button></div></div>';
   }
   var h = '<div class="card pad"><b class="cap">Meldingen</b>';
-  if (st === 'on') h += '<p>Staan aan op dit apparaat. Je krijgt een melding als iemand reageert, behalve als je de chat zelf open hebt.</p><button class="btn small" data-act="pushoff">Zet uit</button>';
+  if (st === 'on') h += '<p>Staan aan op dit apparaat. Je krijgt een melding als iemand reageert (behalve als je de chat zelf open hebt) en om 9 uur een seintje voor de quiz.</p><button class="btn small" data-act="pushoff">Zet uit</button>';
   else if (st === 'denied') h += '<p>Je telefoon blokkeert meldingen voor deze app. Zet ze aan bij de instellingen van je browser of telefoon.</p>';
   else if (st === 'unsupported') h += '<p>'+(isIOS() && !isStandalone() ? 'Op iPhone werken meldingen alleen als je de app op je beginscherm zet en daar opent.' : 'Deze browser ondersteunt geen meldingen.')+'</p>';
-  else h += '<p>Krijg een melding op je beginscherm als een vrouw of vriend(in) reageert.</p><button class="btn main small" data-act="pushon">Zet meldingen aan</button>'
+  else h += '<p>Krijg een melding op je beginscherm als een vrouw of vriend(in) reageert, en elke ochtend om 9 uur een seintje voor de quiz.</p><button class="btn main small" data-act="pushon">Zet meldingen aan</button>'
     + (isIOS() && !isStandalone() ? '<p class="hint">Op iPhone: eerst de app op je beginscherm zetten.</p>' : '');
   return h + '</div>';
 }
@@ -736,18 +760,18 @@ var QBANK = {
   wollstonecraft:['Wie schreef in 1792 A Vindication of the Rights of Woman?','Wie vond al in de 18e eeuw dat meisjes hetzelfde onderwijs moesten krijgen als jongens?','Wie schreef een reisboek vol brieven uit Zweden, Noorwegen en Denemarken?'],
   truth:['Wie hield in 1851 in Akron (Ohio) een beroemde toespraak over vrouwenrechten?','Wie ontsnapte in 1826 met haar dochtertje uit de slavernij en koos later zelf een nieuwe naam?','Wie dicteerde in 1850 haar levensverhaal omdat ze zelf niet kon lezen of schrijven?'],
   jacobs:['Wie was de eerste vrouw die in Nederland aan een universiteit studeerde?','Wie opende in Amsterdam een gratis spreekuur over anticonceptie voor arme vrouwen?','Wie riep in 1894 vrouwen op alleen te winkelen waar winkelmeisjes mochten zitten?'],
-  phule:['Wie opende in 1848 met haar man een van de eerste meisjesscholen van India?','Welke lerares werd onderweg naar school bekogeld en nam daarom een tweede sari mee?'],
+  phule:['Wie opende in 1848 met haar man een van de eerste meisjesscholen van India?','Welke lerares werd onderweg naar school bekogeld en nam daarom een tweede sari mee?','Wie zette in 1890 zelf de brandstapel van haar man in vuur en vlam, iets wat vrouwen toen nooit deden?'],
   beauvoir:['Wie schreef in 1949 De tweede sekse?','Van wie komt het idee dat je niet als vrouw geboren wordt, maar het wordt?','Welke filosoof werd in 1929 als jongste ooit geslaagd voor het Franse examen agrégation?'],
   lorde:['Wie schreef de essaybundel Sister Outsider (1984)?','Van wie komt het idee dat je het huis van de meester niet afbreekt met de gereedschappen van de meester?','Wie noemde haar levensverhaal Zami een biomythografie?'],
   hooks:['Wie schreef in 1981 Ain’t I a Woman? Black Women and Feminism?','Wie schreef haar naam bewust zonder hoofdletters, zodat het om haar ideeën zou gaan?','Wie schreef het boek All About Love en noemde liefde een keuze en een daad?'],
-  mernissi:['Wie schreef in 1975 Beyond the Veil, over vrouwen en mannen in de islam?','Welke Marokkaanse socioloog onderzocht hoe de vroege islam over vrouwen dacht?'],
-  maathai:['Wie richtte de Green Belt Movement op, die miljoenen bomen liet planten?','Wie was in 2004 de eerste Afrikaanse vrouw met een Nobelprijs voor de Vrede?'],
-  anzaldua:['Wie schreef in 1987 Borderlands/La Frontera?','Van wie komt het mestiza-bewustzijn: denken vanuit meerdere culturen tegelijk?'],
-  angelou:['Wie schreef in 1969 I Know Why the Caged Bird Sings?','Wie droeg in 1993 een gedicht voor bij de inauguratie van president Clinton?'],
-  pankhurst:['Wie richtte in 1903 de Women’s Social and Political Union op?','Van wie was het motto Deeds, not words?'],
-  butler:['Wie schreef in 1993 Parable of the Sower?','Welke schrijver kreeg als eerste sciencefictionauteur een MacArthur-beurs?'],
-  varda:['Wie maakte in 1962 de film Cléo de 5 à 7?','Welke filmmaker kreeg in 2017 een ere-Oscar voor haar hele werk?'],
-  ginsburg:['Wie zat van 1993 tot 2020 in het Amerikaanse Hooggerechtshof?','Wie leidde in de jaren zeventig het Women’s Rights Project van de ACLU?'],
+  mernissi:['Wie schreef in 1975 Beyond the Veil, over vrouwen en mannen in de islam?','Welke Marokkaanse socioloog onderzocht hoe de vroege islam over vrouwen dacht?','Wie begon haar jeugdherinneringen met de zin dat ze in 1940 in een harem in Fez was geboren?'],
+  maathai:['Wie richtte de Green Belt Movement op, die miljoenen bomen liet planten?','Wie was in 2004 de eerste Afrikaanse vrouw met een Nobelprijs voor de Vrede?','Wie redde in 1989 Uhuru Park in Nairobi van een enorme wolkenkrabber van de regering?'],
+  anzaldua:['Wie schreef in 1987 Borderlands/La Frontera?','Van wie komt het mestiza-bewustzijn: denken vanuit meerdere culturen tegelijk?','Wie schreef dat de grens tussen de VS en Mexico een open wond is?'],
+  angelou:['Wie schreef in 1969 I Know Why the Caged Bird Sings?','Wie droeg in 1993 een gedicht voor bij de inauguratie van president Clinton?','Welke schrijver zweeg als kind ongeveer vijf jaar en vond haar stem terug via boeken en gedichten?'],
+  pankhurst:['Wie richtte in 1903 de Women’s Social and Political Union op?','Van wie was het motto Deeds, not words?','Welke suffragette schreef in 1914 haar levensverhaal My Own Story?'],
+  butler:['Wie schreef in 1993 Parable of the Sower?','Welke schrijver kreeg als eerste sciencefictionauteur een MacArthur-beurs?','Wie schreef Kindred, over een vrouw uit 1976 die steeds terugvalt naar een slavenplantage?'],
+  varda:['Wie maakte in 1962 de film Cléo de 5 à 7?','Welke filmmaker kreeg in 2017 een ere-Oscar voor haar hele werk?','Welke filmmaker zei dat je bij haar vanbinnen stranden zou vinden?'],
+  ginsburg:['Wie zat van 1993 tot 2020 in het Amerikaanse Hooggerechtshof?','Wie leidde in de jaren zeventig het Women’s Rights Project van de ACLU?','Welke rechter zei dat er genoeg vrouwen in het Hooggerechtshof zitten als het er negen zijn?'],
   greer:['Wie schreef in 1970 The Female Eunuch?','Wie vond dat vrouwen bevrijding nodig hebben, niet alleen gelijkheid met mannen?','Wie schreef The Change, een boek over de overgang, en kocht later een stuk regenwoud om het te herstellen?'],
   kahlo:['Welke schilder maakte in 1939 een groot doek met twee versies van zichzelf, hand in hand?','Wie schreef in haar dagboek dat ze geen voeten nodig had, want ze had vleugels?','Wie schilderde vlak voor haar dood watermeloenen met de woorden Viva la vida?']
 };
@@ -836,8 +860,7 @@ async function loadQuiz(){
   }catch(e){}
   try{
     var b = await sb.rpc('quiz_board'); if (!b.error) S.board = b.data || [];
-    var w = await sb.rpc('quiz_winner'); if (!w.error) S.winner = (w.data && w.data[0]) || null;
-    try{ var ws = await sb.rpc('quiz_winners', {weeks: 26}); if (!ws.error) S.winners = ws.data || []; }catch(e){}
+    try{ var hs = await sb.rpc('quiz_history', {weeks: 26}); if (!hs.error) S.history = hs.data || []; }catch(e){}
   }catch(e){}
   if (S.tab === 'quiz') render();
 }
@@ -865,13 +888,49 @@ var WIN_ICON = '<svg class="wico" viewBox="0 0 32 40" aria-hidden="true">'
   + '<path d="M16 20.5V37M10.5 31h11" fill="none" stroke-width="2.2"/></g>'
   + '<path d="M16 8.6l1.35 2.75 3.05.45-2.2 2.15.52 3.03L16 15.55l-2.72 1.43.52-3.03-2.2-2.15 3.05-.45z" fill="#C8432B" stroke="#141414" stroke-width=".8" stroke-linejoin="round"/>'
   + '</svg>';
+var MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+function dayShort(dt){ return dt.getDate() + ' ' + MND[dt.getMonth()]; }
+function weekStart(){ var d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
 function weekLabel(d){
-  try{
-    var a = new Date(d + 'T12:00:00'), b = new Date(a.getTime() + 6*864e5);
-    var m = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-    return a.getDate() + (a.getMonth() === b.getMonth() ? '' : ' ' + m[a.getMonth()]) + '–' + b.getDate() + ' ' + m[b.getMonth()];
-  }catch(e){ return d; }
+  try{ var a = typeof d === 'string' ? new Date(d + 'T12:00:00') : d, b = new Date(a.getTime() + 6*864e5); return dayShort(a) + ' t/m ' + dayShort(b); }catch(e){ return String(d); }
 }
+function boardCard(){
+  var ws = weekStart(), next = new Date(ws.getTime() + 7*864e5);
+  var h = '<div class="card pad"><b class="cap">Score van deze week</b><p class="hint sub">'+esc(weekLabel(ws))+'</p>';
+  if (!S.board || !S.board.length) h += '<p class="hint">Nog niemand heeft punten deze week. Wie begint?</p>';
+  else {
+    h += '<table class="sbt"><thead><tr><th>Deelnemer</th><th>Vandaag</th><th>Deze week</th></tr></thead><tbody>'
+      + S.board.map(function(x, n){
+          return '<tr'+(x.is_me?' class="me"':'')+'><td>'+(n+1)+'. '+esc(x.name)+(x.is_me?' <span class="jij">(jij)</span>':'')+'</td><td>'+(x.today == null ? 0 : x.today)+'</td><td><b>'+x.points+'</b></td></tr>';
+        }).join('') + '</tbody></table>';
+  }
+  h += '<p class="hint">Zondagavond is de week voorbij. Wie dan bovenaan staat, wint. De volgende winnaar zie je op maandag '+esc(dayShort(next))+'. Daarna begint iedereen weer op nul.</p>';
+  return h + '</div>';
+}
+function historyCard(){
+  var rows = S.history || []; if (!rows.length) return '';
+  var weeks = [], by = {};
+  rows.forEach(function(r){ if (!by[r.week_start]){ by[r.week_start] = []; weeks.push(r.week_start); } by[r.week_start].push(r); });
+  var me = S.profile && S.profile.name;
+  return '<div class="card pad"><b class="cap">Winnaars van eerdere weken</b>' + weeks.map(function(w){
+    var l = by[w], win = l[0];
+    return '<div class="wcard">'+WIN_ICON+'<div><span class="wk">'+esc(weekLabel(w))+'</span><b class="wn">'+esc(win.name)+'</b><span class="wp">'+win.points+' punten</span>'
+      + (l.length > 1 ? '<span class="wall">'+l.map(function(x){ return esc(x.name)+' '+x.points; }).join(' · ')+'</span>' : '')
+      + '</div></div>';
+  }).join('') + '</div>';
+}
+function quizPushCard(){
+  if (!sb || !S.user) return '';
+  var st = S.push || 'off', on = !(S.profile && S.profile.quiz_reminder === false);
+  if (st === 'on'){
+    return '<div class="card pad qpush"><p>'+BELL+(on ? 'Je krijgt elke ochtend om 9 uur een seintje als je de quiz nog niet hebt gedaan.' : 'De quizmelding staat uit.')+'</p>'
+      + '<button class="btn small" data-act="qremind" data-on="'+(on?'0':'1')+'">'+(on ? 'Zet uit' : 'Zet aan')+'</button></div>';
+  }
+  if (st === 'denied') return '<div class="card pad qpush"><p>'+BELL+'Wil je elke ochtend een seintje voor de quiz? Je telefoon blokkeert nu meldingen voor deze app. Zet ze aan bij de instellingen van je telefoon.</p></div>';
+  if (st === 'unsupported') return isIOS() && !isStandalone() ? '<div class="card pad qpush"><p>'+BELL+'Wil je elke ochtend een seintje voor de quiz? Zet de app eerst op je beginscherm en open hem daar.</p></div>' : '';
+  return '<div class="card pad qpush"><p>'+BELL+'Elke ochtend om 9 uur een seintje als de nieuwe vragen klaarstaan?</p><button class="btn main small" data-act="pushon">Zet meldingen aan</button></div>';
+}
+var BELL = '<svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#F2B632" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function quizTab(){
   if (!sb || !S.user) return '<div class="card pad"><p>Log in om mee te doen met de quiz.</p></div>';
   if (!S.quiz){ loadQuiz(); return '<div class="card pad"><p class="hint">Even laden…</p></div>'; }
@@ -906,16 +965,7 @@ function quizTab(){
     h += '<p class="hint">Morgen staan er drie nieuwe vragen klaar.</p>';
   }
   h += '</div>';
-  h += '<div class="card pad"><b class="cap">Scorebord deze week</b><p class="hint" style="margin-top:-4px">Elke maandag begint een nieuwe week. Wie zondagavond bovenaan staat, wint.</p>';
-  if (!S.board || !S.board.length) h += '<p class="hint">Nog niemand heeft punten deze week.</p>';
-  else h += '<ol class="sb">'+S.board.map(function(x){ return '<li'+(x.is_me?' class="me"':'')+'><span>'+esc(x.name)+'</span><b>'+x.points+'</b></li>'; }).join('')+'</ol>';
-  if (S.winner) h += '<p class="win">'+WIN_ICON+'<span>Winnaar van vorige week: <b>'+esc(S.winner.name)+'</b> met '+S.winner.points+' punten.</span></p>';
-  h += '</div>';
-  if (S.winners && S.winners.length){
-    h += '<div class="card pad"><b class="cap">Winnaars</b><ul class="wins">' + S.winners.map(function(x){
-      return '<li>'+WIN_ICON+'<span class="wk">'+esc(weekLabel(x.week_start))+'</span><span class="wn">'+esc(x.name)+'</span><b>'+x.points+'</b></li>';
-    }).join('') + '</ul></div>';
-  }
+  h += boardCard() + historyCard() + quizPushCard();
   return h;
 }
 
@@ -1039,6 +1089,7 @@ async function afterLogin(){
   await loadFigures();
   await Promise.all([loadRooms(), loadCouncils()]);
   registerSW();
+  try{ sb.rpc('remember_project', {u: url, k: key}).then(function(){}, function(){}); }catch(e){}
   var code = null, room = null;
   try{ code = sessionStorage.getItem('joincode'); room = sessionStorage.getItem('openroom'); }catch(e){}
   if (code){ try{ sessionStorage.removeItem('joincode'); }catch(e){} await doJoin(code, true); }
@@ -1429,7 +1480,7 @@ function infoSheet(){
 /* ---------- leesreeksen ---------- */
 function seriesHTML(){
   var s = S.series || [];
-  if (!s.length) return '<p class="hint">Tip: vraag een vrouw om haar boek elke dag een hoofdstuk uit te leggen. Nu kan dat met Germaine Greer, Aletta Jacobs, Mary Wollstonecraft, Audre Lorde, Frida Kahlo, Sojourner Truth, Simone de Beauvoir en bell hooks.</p>';
+  if (!s.length) return '<p class="hint">Tip: vraag een vrouw om haar boek elke dag een hoofdstuk uit te leggen. Dat kan nu met alle vrouwen.</p>';
   return '<div><b class="cap" style="font-size:12px">Leesreeks</b>' + s.map(function(x){
     var w = x.works || {}, tot = (w.lessons||[]).length;
     return '<div class="prow"><div><b>'+esc(w.title||x.work_id)+'</b><small class="pw">Hoofdstuk '+Math.min(x.next_index, tot)+' van '+tot+' gehad. Elke dag komt er een bij.</small></div>'
@@ -1536,6 +1587,7 @@ document.addEventListener('click', async function(e){
   else if (act === 'copen'){ S.council = S.councils[Number(a.dataset.i)]; renderCouncil(); }
   else if (act === 'cchat'){ await councilToChat(a.dataset.s); }
   else if (act === 'pushon'){ await enablePush(); }
+  else if (act === 'qremind'){ var on = a.dataset.on === '1'; try{ var rq = await sb.rpc('set_quiz_reminder', {on_off: on}); if (rq.error) throw rq.error; S.profile.quiz_reminder = on; toast(on ? 'Quizmelding staat aan.' : 'Quizmelding staat uit.'); render(); }catch(err){ toast('Dat lukte niet. Is supabase.sql al gedraaid?'); } }
   else if (act === 'pushoff'){ await disablePush(); }
   else if (act === 'pushhint'){ try{ localStorage.setItem('shoulders-pushhint','nee'); }catch(x){} render(); }
   else if (act === 'storysave'){
@@ -1697,10 +1749,11 @@ document.addEventListener('input', function(e){
 (function init(){
   try{
     var qs = new URLSearchParams(location.search);
-    var p = qs.get('code'), rm = qs.get('room');
+    var p = qs.get('code'), rm = qs.get('room'), tb = qs.get('tab');
     if (p) sessionStorage.setItem('joincode', p);
     if (rm) sessionStorage.setItem('openroom', rm);
-    if (p || rm) history.replaceState(null,'',location.pathname);
+    if (tb === 'quiz') S.tab = 'quiz';
+    if (p || rm || tb) history.replaceState(null,'',location.pathname);
   }catch(e){}
   if (!sb){ render(); return; }
   var started = false;
