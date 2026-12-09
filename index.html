@@ -1342,8 +1342,10 @@ async function askAI(text){
   try{
     var r = await sb.functions.invoke('chat', {body:{room_id:S.room.id, story: st.text || '', story_groups: !!st.groups}});
     if (r.error){
-      try{ var j = await r.error.context.json(); code = j.error; }catch(e){ code = 'x'; }
-      showTyping(true, errText(code), true); toast(errText(code));
+      var det = '';
+      try{ var j = await r.error.context.json(); code = j.error; det = j.detail || ''; }catch(e){ code = 'x'; }
+      var et = errText(code) + (det ? ' (' + det + ')' : '');
+      showTyping(true, et, true); toast(et);
     }
   }catch(e){ showTyping(true, errText('x'), true); toast(errText('x')); }
   broadcast('thinking', {on:false, from:S.user.id});
